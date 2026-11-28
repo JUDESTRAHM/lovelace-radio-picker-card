@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8">
+<style>
+:root{--primary-text-color:#e1e1e1;--secondary-text-color:#9b9b9b;--primary-color:#03a9f4;--text-primary-color:#fff;--card-background-color:#1c1c1c;--divider-color:#444;--secondary-background-color:#2a2a2a}
+body{margin:0;padding:24px;background:#111;font-family:Roboto,-apple-system,Helvetica,Arial,sans-serif;width:420px;color:#e1e1e1}
+radio-picker-card{display:block;margin-bottom:14px}
+</style>
+<body><radio-picker-card id="a"></radio-picker-card><radio-picker-card id="b"></radio-picker-card>
+<script>
+// Test harness only: stand-in for ha-card, which Home Assistant provides.
+customElements.define("ha-card",class extends HTMLElement{connectedCallback(){this.style.cssText="display:block;background:#1c1c1c;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.5);color:#e1e1e1"}});
+</script>
+<script type="module">
+import "../radio-picker-card.js";
+const links=[{name:"Radio Swiss Jazz",url:"j"},{name:"Calm Radio",url:"c"},{name:"SWR 1",url:"s"},{name:"Nature Sounds",url:"n"},{name:"Inside Jazz",url:"i"}];
+const states={
+ "media_player.kitchen":{state:"playing",attributes:{friendly_name:"Kitchen",media_content_id:"c",volume_level:.35,is_volume_muted:false}},
+ "media_player.living_room":{state:"idle",attributes:{friendly_name:"Living room",volume_level:.5,is_volume_muted:false}},
+ "media_player.patio":{state:"playing",attributes:{friendly_name:"Patio",media_content_id:"j",volume_level:.6,is_volume_muted:true}},
+};
+const a=document.getElementById("a"),b=document.getElementById("b");
+a.setConfig({title:"Radio",entities:["media_player.kitchen","media_player.living_room","media_player.patio"],links});
+b.setConfig({entities:["media_player.patio"],links:links.slice(0,3)});
+a.hass=b.hass={states,callService(){}};
+setTimeout(()=>document.title="ready",300);
+</script>
